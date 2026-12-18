@@ -13,6 +13,9 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const destination = join(outputDir, "entry.png");
 
 const picture = readFileSync(source);
+if (picture.length === 0) {
+  throw new Error(`entry picture is empty: ${source}`);
+}
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(destination, picture);
 chmodSync(destination, 0o644);
